@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+client/dist/
+
+# Environment and secrets  -- never commit these
+.env
+.env.*
+!.env.example
+data/.dev-jwt-secret
+
+# Local database (contains real account emails and password hashes)
+data/
+!data/.gitkeep
+
+# Sandbox scratch space
+.runs/
+
+# Logs and OS noise
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Real student rosters (names, SRNs): never commit
+*.local.csv

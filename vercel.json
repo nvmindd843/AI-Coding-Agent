@@ -1,0 +1,21 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm install --prefix server --omit=dev && npm install --prefix client --include=dev",
+  "buildCommand": "npm --prefix client run build",
+  "outputDirectory": "client/dist",
+  "regions": ["hnd1"],
+  "functions": {
+    "api/index.js": {
+      "maxDuration": 120,
+      "includeFiles": "server/src/**"
+    }
+  },
+  "crons": [
+    { "path": "/api/proctor/cron/purge", "schedule": "0 3 * * *" }
+  ],
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api" },
+    { "source": "/((?!api/|assets/|models/).*)", "destination": "/index.html" }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "ai-coding-agent",
+  "private": true,
+  "version": "1.0.0",
+  "description": "AI-powered coding assessment platform (local-first)",
+  "type": "module",
+  "scripts": {
+    "install:all": "npm install && cd server && npm install && cd ../client && npm install",
+    "dev": "concurrently -n server,client -c cyan,magenta \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "build": "npm --prefix client run build",
+    "start": "npm run build && npm --prefix server start",
+    "doctor": "npm --prefix server run doctor",
+    "test": "npm --prefix server test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
